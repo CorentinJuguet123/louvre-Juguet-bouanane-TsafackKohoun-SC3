@@ -18,4 +18,4 @@ def main():
         "score": 0,
         "suspects_identifies":[],
         "indicies_trouves":[]}
-    print("Ok c'est nôté, ")
+    print("Ok c'est nôté, maintenant passons à l'enquête, ca ne va pas attendre.")
