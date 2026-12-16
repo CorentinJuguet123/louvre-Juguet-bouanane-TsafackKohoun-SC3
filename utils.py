@@ -13,3 +13,4 @@ def charger_fichier(nom):
     contenu = json.load(f)
     f.close()
     return contenu
+#pull#

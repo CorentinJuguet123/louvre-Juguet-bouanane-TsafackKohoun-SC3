@@ -1,9 +1,6 @@
 import time
-import json
 
-def charger_fichier(nom):
-    fichier = chemin(nom)
-    f = open(fichier, "r")
-    contenu = json.load(f)
-    f.close()
-    return contenu
+def lire_personnages(nom_fichier):
+    fichier = open(nom_fichier, "r")
+    tuple={}
+    for ligne in fichier:
