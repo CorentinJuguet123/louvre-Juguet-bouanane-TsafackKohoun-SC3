@@ -1,3 +1,9 @@
 import time
+import json
 
-lzkejfzlkfjzlekfzlekfj
+def charger_fichier(nom):
+    fichier = chemin(nom)
+    f = open(fichier, "r")
+    contenu = json.load(f)
+    f.close()
+    return contenu
