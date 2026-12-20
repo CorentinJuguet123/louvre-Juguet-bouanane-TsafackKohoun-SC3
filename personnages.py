@@ -1,5 +1,5 @@
 from utils import charger_fichier
-def lire_pesonnage(nom_fichier):
+def lire_personnage(nom_fichier):
     donnees=charger_fichier(nom_fichier)
     liste_tuples=list()
     for p in donnees:
@@ -7,8 +7,8 @@ def lire_pesonnage(nom_fichier):
     resultat=tuple(liste_tuples)
     return resultat
 
-VISITEURS = lire_personnages("visiteurs")
-EMPLOYES = lire_personnages("employes")
+VISITEURS = lire_personnage("visiteurs")
+EMPLOYES = lire_personnage("employes")
 
 CODES = {}
 for personnage in VISITEURS + EMPLOYES:
