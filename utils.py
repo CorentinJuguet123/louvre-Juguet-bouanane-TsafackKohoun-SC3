@@ -21,6 +21,12 @@ def noter_au_journal(message):
     with open (chemin("journal_enquete.txt"),"a",encoding="utf-8") as f:
         f.write("message")
 def remplacer_rapport(contenu):
-    with open (chemin("rapport_final.txt "), "a", encoding="utf-8") as f:
-        f.write("contenu")
+    with open (chemin("rapport_final.txt"), "w", encoding="utf-8") as f:
+        f.write(contenu)
 def trier(scores):
+    liste_scores = list(scores.items())
+    for i in range(len(liste_scores)):
+        for j in range(i+1,len(liste_scores)):
+            if liste_scores[j][1]>liste_scores[i][1]:
+                liste_scores[i],liste_scores[j]=liste_scores[j],liste_scores[i]
+    return liste_scores
