@@ -21,4 +21,6 @@ def noter_au_journal(message):
     with open (chemin("journal_enquete.txt"),"a",encoding="utf-8") as f:
         f.write("message")
 def remplacer_rapport(contenu):
+    with open (chemin("rapport_final.txt "), "a", encoding="utf-8") as f:
+        f.write("contenu")
 def trier(scores):
