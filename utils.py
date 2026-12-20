@@ -13,4 +13,12 @@ def charger_fichier(nom):
     contenu = json.load(f)
     f.close()
     return contenu
-#pull#
+
+def ecrire_json(donnes,nom):
+    with open("data.json", "w", encoding="utf-8") as f:
+        json.dump(donnes, f, ensure_ascii=False, indent=4)
+def noter_au_journal(message):
+    with open (chemin("journal_enquete.txt"),"a",encoding="utf-8") as f:
+        f.write("message")
+def remplacer_rapport(contenu):
+def trier(scores):
