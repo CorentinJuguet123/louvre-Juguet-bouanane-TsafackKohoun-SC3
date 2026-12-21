@@ -21,3 +21,8 @@ def choisir_indices(type_affaire):
 
     return indices
 
+def _cibles(role,verite):
+def cartes_trouvees(detective,verite):
+def analyser(detective,verite):
+def afficher_cartes(detective,verite):
+def afficher_scores(scores):
