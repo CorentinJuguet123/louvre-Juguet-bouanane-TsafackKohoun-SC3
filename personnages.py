@@ -7,10 +7,10 @@ def lire_personnage(nom_fichier):
     resultat=tuple(liste_tuples)
     return resultat
 
-"""VISITEURS = lire_personnage("visiteurs")
+VISITEURS = lire_personnage("visiteurs")
 EMPLOYES = lire_personnage("employes")
 
 CODES = {}
 for personnage in VISITEURS + EMPLOYES:
     code, nom, _ = personnage
-    CODES[code] = nom"""
+    CODES[code] = nom

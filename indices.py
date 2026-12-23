@@ -1,5 +1,8 @@
 import json
 
+from utils import charger_fichier
+from personnages import  VISITEURS
+
 def choisir_indices(type_affaire):
     with open("indices.json", "r", encoding="utf-8") as fichier:
         donnees = json.load(fichier)
@@ -30,14 +33,26 @@ def _cibles(role,verite):
         else:
             if verite["coupable_principal"] != None:
                 implique.append(verite["coupable_principal"])
-    if role== "empreinte_gants" or role== "chronologie_trou":
-        implique.append(verite["coupable_principal"])
-    if role=="extrait_camera":
-        if verite["type_affaire"]!="mise_en_scene":
+    elif role== "empreinte_gants" or role== "chronologie_trou":
+        if verite["coupable_principal"]!= None:
+            implique.append(verite["coupable_principal"])
+    elif role=="extrait_camera":
+        if verite["type_affaire"]!="mise_en_scene" and verite["coupable_principal"]!= None:
             implique.append(verite["coupable_principal"])
         else:
-            if verite["type_affaire"]=="mise_en_scene":
+            if verite["innocente"]!= None:
                 implique.append(verite["innocente"])
+    elif role =="mise_en_scene":
+        if verite["innocente"]!= None:
+            implique.append(verite["innocente"])
+    elif role== "alibi_solide":
+        for visiteur in  VISITEURS:
+            if visiteur[0]!=verite["coupable_principal"] and visiteur[0]!= verite["innocente"]:
+                innocente.append(visiteur[0])
+    elif role =="faux_vol":
+        for visiteur in VISITEURS:
+            innocente.append(visiteur[0])
+    return implique , innocente
 
 
 def cartes_trouvees(detective,verite):
