@@ -9,7 +9,7 @@ def chemin(nom):
 
 def charger_fichier(nom):
     fichier = chemin(nom)
-    f = open(fichier, "r")
+    f = open(fichier, "r",encoding="utf-8")
     contenu = json.load(f)
     f.close()
     return contenu

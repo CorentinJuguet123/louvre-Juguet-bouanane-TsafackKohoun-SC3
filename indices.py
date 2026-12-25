@@ -56,6 +56,22 @@ def _cibles(role,verite):
 
 
 def cartes_trouvees(detective,verite):
+    indices=charger_fichier("indices")
+    cartes_indices_trouvees=[]
+    for piste in indices:
+        if piste["id"] in detective["indices_trouves"]:
+            implique,innocente=_cibles(piste["role"],verite)
+            piste ["implique"]=implique
+            piste["innocente"]= innocente
+            cartes_indices_trouvees.append(piste)
+    return cartes_indices_trouvees
+
 def analyser(detective,verite):
+    scores =dict()
+    score_suspicion=0
+    carte_pour_scores=cartes_trouvees(detective,verite)
+    for element_indice in carte_pour_scores:
+        if element_indice["implique"]!=None:
+            for element_implique in element_indice["implique"]:
 def afficher_cartes(detective,verite):
 def afficher_scores(scores):
