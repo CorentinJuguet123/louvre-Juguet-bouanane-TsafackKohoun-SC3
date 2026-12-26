@@ -99,6 +99,8 @@ def afficher_scores(scores):
     print("---------------------Score de suspicion sur 100----------------")
     for code, score in trier(scores):
         print(CODES[code],":",score)
+
+
     """detective = {
         "nom": "Warne",
         "chapitre": 4,
