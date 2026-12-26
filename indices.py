@@ -1,5 +1,5 @@
 import json
-from utils import charger_fichier
+from utils import charger_fichier,trier
 from personnages import  VISITEURS,CODES
 
 def choisir_indices(type_affaire):
@@ -91,9 +91,15 @@ def analyser(detective,verite):
             liste_message.append(message)
     detective["hypotheses"]= liste_message
     return scores
-"""def afficher_cartes(detective,verite):
+def afficher_cartes(detective,verite):
+    for element in cartes_trouvees(detective,verite):
+        print("◈",element["titre"])
+        print(element["texte"])
 def afficher_scores(scores):
-    detective = {
+    print("---------------------Score de suspicion sur 100----------------")
+    for code, score in trier(scores):
+        print(CODES[code],":",score)
+    """detective = {
         "nom": "Warne",
         "chapitre": 4,
         "score": 25,
