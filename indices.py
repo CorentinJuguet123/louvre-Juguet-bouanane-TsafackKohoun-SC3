@@ -1,7 +1,6 @@
 import json
-
 from utils import charger_fichier
-from personnages import  VISITEURS
+from personnages import  VISITEURS,CODES
 
 def choisir_indices(type_affaire):
     with open("indices.json", "r", encoding="utf-8") as fichier:
@@ -67,11 +66,48 @@ def cartes_trouvees(detective,verite):
     return cartes_indices_trouvees
 
 def analyser(detective,verite):
-    scores =dict()
-    score_suspicion=0
+    scores =dict(verite["scores_de_base"])
     carte_pour_scores=cartes_trouvees(detective,verite)
-    for element_indice in carte_pour_scores:
-        if element_indice["implique"]!=None:
-            for element_implique in element_indice["implique"]:
-def afficher_cartes(detective,verite):
+    for element_cartes_scores in carte_pour_scores:
+        for element_implique in element_cartes_scores["implique"]:
+            scores[element_implique]+=15
+        for element_innocente in element_cartes_scores["innocente"]:
+            scores[element_innocente]-= 20
+    for element in scores:
+        if scores[element] < 0:
+            scores[element] = 0
+        if scores[element] >100:
+            scores[element] = 100
+    liste_message =[]
+    for code , code_scores in scores.items():
+        if code_scores >= 70:
+            message= CODES[code]+ " très suspect & il faut concentrer ses recherches sur lui"
+            liste_message.append(message)
+        elif 45<= code_scores < 70:
+            message = CODES[code]+ " suspect & doit être  interrogé en priorité "
+            liste_message.append(message)
+        elif code_scores <=10:
+            message = CODES[code] + " le personnage est quasiment innocenté "
+            liste_message.append(message)
+    detective["hypotheses"]= liste_message
+    return scores
+"""def afficher_cartes(detective,verite):
 def afficher_scores(scores):
+    detective = {
+        "nom": "Warne",
+        "chapitre": 4,
+        "score": 25,
+        "suspects_identifies": ["V01", "V03", "V05"],
+        "indices_trouves": ["I01", "I03", "I04", "I05"]
+    }
+
+    verite = {
+        "coupable_principal": "V04",
+        "complice": "E02",
+        "type_affaire": "voleur_complice",
+        "innocente": None,
+        "vol_au_depart": 20600000,
+        "scores_de_base": {"V01": 18, "V02": 7, "V03": 25, "V04": 12,
+                           "V05": 21, "V06": 9, "V07": 28, "E01": 15,
+                           "E02": 23, "E03": 8, "E04": 19, "E05": 11
+                           }}"""
